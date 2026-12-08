@@ -31,7 +31,11 @@ export function PaginaTriagem({ children }) {
       <div className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-6xl items-center justify-between p-4">
           <span className="text-lg font-bold">{NOME_SITE} · Triagem</span>
-          <Button variant="secondary" onPress={aoSair}>Sair</Button>
+          <nav className="flex items-center gap-4">
+            <Link to="/triagem" className="underline">Fila</Link>
+            <Link to="/triagem/painel" className="underline">Painel</Link>
+            <Button variant="secondary" onPress={aoSair}>Sair</Button>
+          </nav>
         </div>
       </div>
       <main className="mx-auto flex max-w-6xl flex-col gap-4 p-4">{children}</main>

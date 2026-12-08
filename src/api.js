@@ -79,3 +79,42 @@ export function descartar(id, motivo) {
 export function resolver(id) {
   return pedir(`triagem/denuncias/${id}/resolver/`, { metodo: 'POST' }, true)
 }
+
+// Painel
+export function verIndicadores() {
+  return pedir('triagem/indicadores/', {}, true)
+}
+
+export function verDadosOficiais() {
+  return pedir('triagem/dados-oficiais/', {}, true)
+}
+
+export function importarPlanilha(arquivo) {
+  const formulario = new FormData()
+  formulario.append('arquivo', arquivo)
+  return pedir('triagem/importar/', { metodo: 'POST', corpo: formulario }, true)
+}
+
+// O download precisa do token, então não dá para usar um link direto
+async function baixar(caminho, nomeDoArquivo) {
+  const resposta = await fetch(BASE + caminho, { headers: { Authorization: `Token ${pegarToken()}` } })
+  if (resposta.status === 401) {
+    sair()
+    window.location.hash = '#/triagem/entrar'
+  }
+  if (!resposta.ok) throw new Error('Não deu para baixar o arquivo.')
+
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(await resposta.blob())
+  link.download = nomeDoArquivo
+  link.click()
+  URL.revokeObjectURL(link.href)
+}
+
+export function exportarPlanilha() {
+  return baixar('triagem/exportar/', 'denuncias.xlsx')
+}
+
+export function baixarModelo() {
+  return baixar('triagem/modelo-planilha/', 'modelo.xlsx')
+}
