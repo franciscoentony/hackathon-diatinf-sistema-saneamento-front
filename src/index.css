@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+:root {
+  --background: #F3F8F8;  --foreground: #102A30;
+  --surface: #FFFFFF;     --surface-foreground: #102A30;
+  --overlay: #FFFFFF;     --overlay-foreground: #102A30;
+  --muted: #4A6268;       --border: #C5D8DA;   --separator: #DCE8E9;
+  --accent: #0B6E79;      --accent-foreground: #FFFFFF;
+  --focus: #0B6E79;       --link: #0B6E79;
+  --default: #E3EEEF;     --default-foreground: #102A30;
+  --success: #1E7A46;     --success-foreground: #FFFFFF;
+  --warning: #F2B134;     --warning-foreground: #2B1D00;
+  --danger: #B42318;      --danger-foreground: #FFFFFF;
+  --radius: 0.75rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font-size: 16px;
+}
