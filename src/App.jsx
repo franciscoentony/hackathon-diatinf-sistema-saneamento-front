@@ -11,6 +11,7 @@ import { pegarToken } from './api.js'
 
 // O painel só é baixado quando alguém abre: o morador no 4G não carrega os gráficos
 const Painel = lazy(() => import('./telas/Painel.jsx'))
+const Apresentacao = lazy(() => import('./telas/Apresentacao.jsx'))
 
 // Só entra na triagem quem fez login
 function Protegida({ children }) {
@@ -24,6 +25,7 @@ export default function App() {
       <Route path="/enviada/:protocolo" element={<Enviada />} />
       <Route path="/acompanhar" element={<Acompanhar />} />
       <Route path="/acompanhar/:protocolo" element={<Acompanhar />} />
+      <Route path="/apresentacao" element={<Suspense fallback={<Carregando />}><Apresentacao /></Suspense>} />
       <Route path="/triagem/entrar" element={<Entrar />} />
       <Route path="/triagem" element={<Protegida><Fila /></Protegida>} />
       <Route path="/triagem/painel" element={<Protegida><Suspense fallback={<Carregando />}><Painel /></Suspense></Protegida>} />
