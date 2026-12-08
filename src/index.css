@@ -1,18 +1,23 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+/* Design aprovado no Figma: sem sombras, sem bordas nos blocos */
 :root {
-  --background: #F3F8F8;  --foreground: #102A30;
-  --surface: #FFFFFF;     --surface-foreground: #102A30;
-  --overlay: #FFFFFF;     --overlay-foreground: #102A30;
-  --muted: #4A6268;       --border: #C5D8DA;   --separator: #DCE8E9;
-  --accent: #0B6E79;      --accent-foreground: #FFFFFF;
-  --focus: #0B6E79;       --link: #0B6E79;
-  --default: #E3EEEF;     --default-foreground: #102A30;
-  --success: #1E7A46;     --success-foreground: #FFFFFF;
-  --warning: #F2B134;     --warning-foreground: #2B1D00;
-  --danger: #B42318;      --danger-foreground: #FFFFFF;
+  --background: #E4E9E0;  --foreground: #12251C;
+  --surface: #FFFFFF;     --surface-foreground: #12251C;
+  --overlay: #FFFFFF;     --overlay-foreground: #12251C;
+  --muted: #55665C;       --border: #DFE4DC;   --separator: #DFE4DC;
+  --accent: #143D2A;      --accent-foreground: #FFFFFF;
+  --focus: #1F6B45;       --link: #1F6B45;
+  --default: #E7F0E6;     --default-foreground: #143D2A;
+  --success: #1F6B45;     --success-foreground: #FFFFFF;
+  --warning: #E3A32F;     --warning-foreground: #12251C;
+  --danger: #B3261E;      --danger-foreground: #FFFFFF;
+  --field-background: #FFFFFF; --field-foreground: #12251C;
+  --field-border: #8A998D; --field-border-width: 1px; --field-radius: 12px;
+  --surface-shadow: none; --field-shadow: none; --overlay-shadow: none;
   --radius: 0.75rem;
+  --verde: #1F6B45;  --lima: #CDE86A;  --suave: #EEF0EA;
 }
 
 body {
@@ -20,4 +25,46 @@ body {
   color: var(--foreground);
   font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
   font-size: 16px;
+}
+
+.titulo {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.card { border-radius: 20px; box-shadow: none; }
+.card__title { font-size: 1rem; font-weight: 700; }
+.button { border-radius: 12px; font-weight: 700; }
+.chip { font-weight: 700; }
+.select__popover, .popover { border: 1px solid #8A998D; }
+
+/* Vidro: só na barra de envio e nos controles sobre o mapa */
+.vidro {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tabs__list { background: #FFFFFF; border-radius: 12px; }
+.tabs__indicator { background: var(--accent); border-radius: 10px; box-shadow: none; }
+.tabs__tab[data-selected="true"] { color: #FFFFFF; font-weight: 700; }
+.table-root { background: #FFFFFF; border-radius: 20px; padding: 8px; }
+
+.leaflet-bar, .leaflet-touch .leaflet-bar { box-shadow: none; border: 1px solid #8A998D; }
+.pino {
+  width: 30px; height: 30px;
+  background: var(--verde);
+  border: 3px solid #FFFFFF;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+.pino::after {
+  content: ""; position: absolute; inset: 7px;
+  border-radius: 50%; background: #FFFFFF;
+}
+
+@media (min-width: 64rem) {
+  .botao-mapa { background: rgb(255 255 255 / 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid #FFFFFF; }
+  .barra-envio { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }

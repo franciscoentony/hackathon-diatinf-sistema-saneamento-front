@@ -34,6 +34,7 @@ export default function Fila() {
 
   return (
     <PaginaTriagem>
+      <h1 className="titulo text-2xl">Denúncias</h1>
       <Tabs selectedKey={status} onSelectionChange={(chave) => setParametros({ status: chave })}>
         <Tabs.ListContainer>
           <Tabs.List aria-label="Status">
@@ -51,7 +52,7 @@ export default function Fila() {
             {erro && <Aviso>{erro}</Aviso>}
             {!dados && !erro && <Carregando />}
             {dados && dados.resultados.length === 0 && (
-              <Card>
+              <Card className="p-6">
                 <Card.Content>Nenhuma denúncia aqui.</Card.Content>
               </Card>
             )}
@@ -71,7 +72,7 @@ export default function Fila() {
                       {dados.resultados.map((d) => (
                         <Table.Row key={d.id} id={d.id} className="cursor-pointer">
                           <Table.Cell>
-                            <img src={urlFoto(d.foto)} alt="" className="size-14 rounded-lg object-cover" />
+                            <img src={urlFoto(d.foto)} alt="" className="size-14 rounded-xl object-cover" />
                           </Table.Cell>
                           <Table.Cell>{d.protocolo}</Table.Cell>
                           <Table.Cell>{nomeCategoria(d.categoria)}</Table.Cell>

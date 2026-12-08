@@ -1,18 +1,9 @@
 // Mapa do OpenStreetMap. Com "aoMarcar", o pino pode ser colocado e arrastado.
 import { useEffect } from 'react'
-import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet'
+import { MapContainer, Marker, TileLayer, ZoomControl, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
-import icone from 'leaflet/dist/images/marker-icon.png'
-import icone2x from 'leaflet/dist/images/marker-icon-2x.png'
-import sombra from 'leaflet/dist/images/marker-shadow.png'
 
-const pino = L.icon({
-  iconUrl: icone,
-  iconRetinaUrl: icone2x,
-  shadowUrl: sombra,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-})
+const pino = L.divIcon({ className: '', html: '<div class="pino"></div>', iconSize: [30, 30], iconAnchor: [15, 36] })
 
 const CEARA_MIRIM = [-5.6345, -35.4256] // só o centro inicial do mapa
 
@@ -27,10 +18,11 @@ function Eventos({ posicao, aoMarcar }) {
   return null
 }
 
-export default function Mapa({ posicao, aoMarcar }) {
+export default function Mapa({ posicao, aoMarcar, altura = 'h-64' }) {
   return (
-    <div className="isolate h-64 overflow-hidden rounded-xl">
-      <MapContainer center={posicao || CEARA_MIRIM} zoom={posicao ? 15 : 13} className="h-full w-full">
+    <div className={`isolate shrink-0 overflow-hidden rounded-xl ${altura}`}>
+      <MapContainer center={posicao || CEARA_MIRIM} zoom={posicao ? 15 : 13} zoomControl={false} className="h-full w-full">
+        <ZoomControl position="bottomright" />
         <TileLayer
           attribution="&copy; OpenStreetMap"
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

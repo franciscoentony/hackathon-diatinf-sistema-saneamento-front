@@ -5,6 +5,7 @@ import { Button, Card, Label, ListBox, Select, TextArea } from '@heroui/react'
 import { criarDenuncia } from '../api.js'
 import { Aviso, PaginaMorador } from '../comum.jsx'
 import Mapa from '../Mapa.jsx'
+import Icone from '../Icone.jsx'
 import { CATEGORIAS, MUNICIPIOS } from '../valores.js'
 
 // Reduz a foto (lado maior 1600 px, JPEG) antes de enviar
@@ -88,101 +89,128 @@ export default function NovaDenuncia() {
     }
   }
 
+  const cartao = 'gap-3 p-4 lg:p-6'
+
   return (
-    <PaginaMorador>
-      <div>
-        <h1 className="text-2xl font-bold">Viu um problema no rio? Avise.</h1>
-        <p className="text-muted">Você não precisa dizer quem é.</p>
-      </div>
+    <PaginaMorador larga>
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1.15fr)] lg:items-stretch lg:gap-5">
+        <div className="mb-2 lg:row-span-3 lg:pt-4">
+          <h1 className="titulo text-[32px] leading-[38px] lg:text-[40px] lg:leading-[48px]">
+            Viu um problema
+            <br />
+            no rio? <span className="text-(--verde)">Avise.</span>
+          </h1>
+          <p className="mt-3 text-muted lg:mt-5">Você não precisa dizer quem é.</p>
+        </div>
 
-      <Card>
-        <Card.Header>
-          <Card.Title>1. Foto</Card.Title>
-        </Card.Header>
-        <Card.Content className="gap-3">
-          {previa && <img src={previa} alt="Foto escolhida" className="w-full rounded-xl" />}
-          <label className="block cursor-pointer rounded-xl border-2 border-dashed border-accent p-5 text-center font-bold text-accent">
-            📷 {previa ? 'Trocar foto' : 'Tirar ou escolher foto'}
-            <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={escolherFoto} />
-          </label>
-        </Card.Content>
-      </Card>
+        <Card className={cartao}>
+          <Card.Header>
+            <Card.Title>1. Foto</Card.Title>
+          </Card.Header>
+          <Card.Content className="flex flex-1 flex-col gap-3">
+            {previa && <img src={previa} alt="Foto escolhida" className="max-h-72 w-full rounded-xl object-cover" />}
+            <label
+              className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-(--verde)/50 bg-default font-bold text-(--verde) has-focus-visible:outline-2 ${
+                previa ? 'h-13' : 'min-h-28 flex-1'
+              }`}
+            >
+              {!previa && <Icone nome="camera" className="size-8" />}
+              {previa ? 'Trocar foto' : 'Tirar ou escolher foto'}
+              <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={escolherFoto} />
+            </label>
+          </Card.Content>
+        </Card>
 
-      <Card>
-        <Card.Header>
-          <Card.Title>2. Onde é o problema?</Card.Title>
-        </Card.Header>
-        <Card.Content className="gap-3">
-          <Button variant="secondary" fullWidth onPress={usarLocalizacao}>Usar minha localização</Button>
-          {erroLocal && <Aviso tipo="warning">{erroLocal}</Aviso>}
-          <Mapa posicao={posicao} aoMarcar={setPosicao} />
-          <p className="text-muted">Toque no mapa ou arraste o pino para ajustar.</p>
-          <Select fullWidth placeholder="Escolha" value={municipio} onChange={setMunicipio}>
-            <Label>Em qual município?</Label>
-            <Select.Trigger>
-              <Select.Value />
-              <Select.Indicator />
-            </Select.Trigger>
-            <Select.Popover>
-              <ListBox>
-                {MUNICIPIOS.map((m) => (
-                  <ListBox.Item key={m} id={m} textValue={m}>{m}</ListBox.Item>
-                ))}
-              </ListBox>
-            </Select.Popover>
-          </Select>
-        </Card.Content>
-      </Card>
-
-      <Card>
-        <Card.Header>
-          <Card.Title>3. O que você viu?</Card.Title>
-        </Card.Header>
-        <Card.Content>
-          <div role="radiogroup" aria-label="Tipo do problema" className="grid grid-cols-2 gap-3">
-            {CATEGORIAS.map((c) => (
-              <label
-                key={c.id}
-                className={`flex cursor-pointer flex-col items-center rounded-xl border-2 p-3 text-center has-focus-visible:outline-2 ${
-                  categoria === c.id ? 'border-accent bg-default font-bold' : 'border-border'
-                }`}
+        <Card className={cartao}>
+          <Card.Header>
+            <Card.Title>2. Onde é o problema?</Card.Title>
+          </Card.Header>
+          <Card.Content className="gap-3">
+            {/* No celular o botão fica abaixo do mapa; no computador, em vidro sobre ele */}
+            <div className="relative flex flex-col gap-3">
+              <Mapa posicao={posicao} aoMarcar={setPosicao} altura="h-50 lg:h-59" />
+              <button
+                type="button"
+                onClick={usarLocalizacao}
+                className="flex h-13 cursor-pointer items-center justify-center gap-2 rounded-xl bg-default px-5 font-bold text-accent botao-mapa lg:absolute lg:top-4 lg:left-4 lg:text-foreground"
               >
-                <input
-                  type="radio"
-                  name="categoria"
-                  className="sr-only"
-                  checked={categoria === c.id}
-                  onChange={() => setCategoria(c.id)}
-                />
-                <span className="text-3xl">{c.emoji}</span>
-                {c.nome}
-              </label>
-            ))}
-          </div>
-        </Card.Content>
-      </Card>
+                <Icone nome="alvo" />
+                Usar minha localização
+              </button>
+            </div>
+            {erroLocal && <Aviso tipo="warning">{erroLocal}</Aviso>}
+            <p className="text-sm text-muted">Toque no mapa ou arraste o pino para ajustar.</p>
+            <Select fullWidth placeholder="Escolha" value={municipio} onChange={setMunicipio}>
+              <Label className="font-bold">Em qual município?</Label>
+              <Select.Trigger className="min-h-12 items-center">
+                <Select.Value />
+                <Select.Indicator />
+              </Select.Trigger>
+              <Select.Popover>
+                <ListBox>
+                  {MUNICIPIOS.map((m) => (
+                    <ListBox.Item key={m} id={m} textValue={m}>{m}</ListBox.Item>
+                  ))}
+                </ListBox>
+              </Select.Popover>
+            </Select>
+          </Card.Content>
+        </Card>
 
-      <Card>
-        <Card.Header>
-          <Card.Title>4. Quer contar mais? (opcional)</Card.Title>
-        </Card.Header>
-        <Card.Content className="gap-2">
-          <TextArea
-            aria-label="Quer contar mais? (opcional)"
-            fullWidth
-            rows={3}
-            variant="secondary"
-            value={descricao}
-            onChange={(e) => setDescricao(e.target.value)}
-          />
-          <p className="text-muted">Não escreva seu nome nem telefone.</p>
-        </Card.Content>
-      </Card>
+        <Card className={cartao}>
+          <Card.Header>
+            <Card.Title>3. O que você viu?</Card.Title>
+          </Card.Header>
+          <Card.Content>
+            <div role="radiogroup" aria-label="Tipo do problema" className="flex flex-col gap-2">
+              {CATEGORIAS.map((c) => (
+                <label
+                  key={c.id}
+                  className={`flex min-h-13 cursor-pointer items-center gap-3 rounded-xl px-4 has-focus-visible:outline-2 ${
+                    categoria === c.id ? 'border-2 border-(--verde) bg-default font-bold' : 'border border-[#8a998d]'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="categoria"
+                    className="sr-only"
+                    checked={categoria === c.id}
+                    onChange={() => setCategoria(c.id)}
+                  />
+                  <Icone nome={c.id} className="size-6 text-(--verde)" />
+                  <span className="flex-1">{c.nome}</span>
+                  {categoria === c.id && <Icone nome="certo" className="size-6 text-(--verde)" />}
+                </label>
+              ))}
+            </div>
+          </Card.Content>
+        </Card>
 
-      {erro && <Aviso>{erro}</Aviso>}
-      <Button size="lg" fullWidth isDisabled={enviando} onPress={enviar}>
-        {enviando ? 'Enviando…' : 'Enviar denúncia'}
-      </Button>
+        <Card className={cartao}>
+          <Card.Header>
+            <Card.Title>4. Quer contar mais? (opcional)</Card.Title>
+          </Card.Header>
+          <Card.Content className="flex flex-1 flex-col gap-3">
+            <TextArea
+              aria-label="Quer contar mais? (opcional)"
+              fullWidth
+              className="min-h-28 flex-1 resize-none"
+              value={descricao}
+              onChange={(e) => setDescricao(e.target.value)}
+            />
+            <p className="text-sm text-muted">Não escreva seu nome nem telefone.</p>
+          </Card.Content>
+        </Card>
+
+        {/* No celular fica presa no rodapé */}
+        <div className="vidro barra-envio sticky bottom-0 z-10 -mx-4 -mb-4 flex flex-col gap-3 p-4 pt-5 lg:static lg:col-span-2 lg:col-start-2 lg:m-0 lg:items-end lg:p-0">
+          {erro && <Aviso>{erro}</Aviso>}
+          <Button fullWidth className="h-13 text-base lg:w-65" isDisabled={enviando} onPress={enviar}>
+            {enviando ? 'Enviando…' : 'Enviar denúncia'}
+            <Icone nome="seta" />
+          </Button>
+        </div>
+      </div>
     </PaginaMorador>
   )
 }

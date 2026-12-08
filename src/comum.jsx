@@ -1,19 +1,35 @@
 // Pedaços usados em mais de uma tela
-import { Alert, Button, Chip, Spinner } from '@heroui/react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Alert, Chip, Spinner } from '@heroui/react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { sair } from './api.js'
+import Icone from './Icone.jsx'
 import { NOME_SITE } from './valores.js'
 
-export function PaginaMorador({ children }) {
+export function Marca() {
+  return (
+    <span className="flex items-center gap-2.5 font-bold">
+      <span className="flex size-8 items-center justify-center rounded-[10px] bg-accent text-(--lima)">
+        <Icone nome="gota" className="size-5" />
+      </span>
+      {NOME_SITE}
+    </span>
+  )
+}
+
+// "larga" é usada pela Nova denúncia, que tem colunas no computador
+export function PaginaMorador({ larga, children }) {
+  const largura = larga ? 'max-w-md lg:max-w-[1440px] lg:px-8' : 'max-w-md'
   return (
     <>
-      <div className="bg-accent text-accent-foreground">
-        <div className="mx-auto flex max-w-md items-center justify-between p-4">
-          <Link to="/" className="text-lg font-bold">{NOME_SITE}</Link>
-          <Link to="/acompanhar" className="underline">Acompanhar</Link>
+      <header className={`mx-auto px-4 pt-5 lg:pt-6 ${largura}`}>
+        <div className={`flex items-center justify-between ${larga ? 'lg:h-18 lg:rounded-[20px] lg:bg-surface lg:px-6' : ''}`}>
+          <Link to="/"><Marca /></Link>
+          <Link to="/acompanhar" className="text-sm font-bold text-(--verde)">
+            Acompanhar{larga && <span className="hidden lg:inline"> denúncia</span>}
+          </Link>
         </div>
-      </div>
-      <main className="mx-auto flex max-w-md flex-col gap-4 p-4">{children}</main>
+      </header>
+      <main className={`mx-auto flex flex-col gap-4 p-4 pt-9 lg:pt-6 ${largura}`}>{children}</main>
     </>
   )
 }
@@ -26,20 +42,21 @@ export function PaginaTriagem({ children }) {
     navegar('/triagem/entrar')
   }
 
+  const aba = ({ isActive }) =>
+    `w-25 rounded-[10px] py-2 text-center text-sm font-bold ${isActive ? 'bg-accent text-white' : 'text-muted'}`
+
   return (
-    <>
-      <div className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-6xl items-center justify-between p-4">
-          <span className="text-lg font-bold">{NOME_SITE} · Triagem</span>
-          <nav className="flex items-center gap-4">
-            <Link to="/triagem" className="underline">Fila</Link>
-            <Link to="/triagem/painel" className="underline">Painel</Link>
-            <Button variant="secondary" onPress={aoSair}>Sair</Button>
-          </nav>
-        </div>
-      </div>
-      <main className="mx-auto flex max-w-6xl flex-col gap-4 p-4">{children}</main>
-    </>
+    <div className="mx-auto max-w-[1440px] px-4 py-6 lg:px-8">
+      <header className="flex min-h-18 flex-wrap items-center justify-between gap-3 rounded-[20px] bg-surface px-6 py-3">
+        <Marca />
+        <nav className="flex gap-1 rounded-xl bg-(--suave) p-1">
+          <NavLink to="/triagem" end className={aba}>Fila</NavLink>
+          <NavLink to="/triagem/painel" className={aba}>Painel</NavLink>
+        </nav>
+        <button type="button" onClick={aoSair} className="cursor-pointer text-sm font-bold text-muted">Sair</button>
+      </header>
+      <main className="flex flex-col gap-5 pt-5">{children}</main>
+    </div>
   )
 }
 
@@ -64,15 +81,15 @@ export function Carregando() {
 
 const STATUS = {
   PENDENTE: { texto: 'Pendente', morador: 'Recebida', cor: 'warning' },
-  ENCAMINHADA: { texto: 'Encaminhada', morador: 'Encaminhada', cor: 'accent' },
-  RESOLVIDA: { texto: 'Resolvida', morador: 'Resolvida', cor: 'success' },
-  DESCARTADA: { texto: 'Descartada', morador: 'Descartada', cor: 'default' },
+  ENCAMINHADA: { texto: 'Encaminhada', morador: 'Encaminhada', cor: 'default', classe: 'bg-[#6fb8d6] text-foreground' },
+  RESOLVIDA: { texto: 'Resolvida', morador: 'Resolvida', cor: 'default', classe: 'bg-(--lima) text-foreground' },
+  DESCARTADA: { texto: 'Descartada', morador: 'Descartada', cor: 'default', classe: 'bg-[#9dafa4] text-foreground' },
 }
 
 export function ChipStatus({ status, morador }) {
   const s = STATUS[status]
   return (
-    <Chip color={s.cor} variant="primary">
+    <Chip color={s.cor} variant="primary" className={s.classe}>
       {morador ? s.morador : s.texto}
     </Chip>
   )

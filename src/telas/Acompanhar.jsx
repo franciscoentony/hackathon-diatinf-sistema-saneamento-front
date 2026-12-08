@@ -69,13 +69,13 @@ export default function Acompanhar() {
 
   return (
     <PaginaMorador>
-      <h1 className="text-2xl font-bold">Acompanhar denúncia</h1>
+      <h1 className="titulo text-[32px] leading-[38px]">Acompanhar denúncia</h1>
 
       <form onSubmit={buscar} className="flex flex-col gap-1">
         <label htmlFor="protocolo">Digite o número de protocolo</label>
         <div className="flex gap-2">
-          <Input id="protocolo" className="flex-1" placeholder="CM-0000" value={campo} onChange={(e) => setCampo(e.target.value)} />
-          <Button type="submit">Buscar</Button>
+          <Input id="protocolo" className="h-12 min-w-0 flex-1" placeholder="CM-0000" value={campo} onChange={(e) => setCampo(e.target.value)} />
+          <Button type="submit" className="h-12">Buscar</Button>
         </div>
       </form>
 
@@ -84,9 +84,9 @@ export default function Acompanhar() {
 
       {denuncia && (
         <>
-          <Card>
+          <Card className="p-4">
             <Card.Content className="flex-row gap-3">
-              <img src={urlFoto(denuncia.foto)} alt="Foto da denúncia" className="size-20 rounded-lg object-cover" />
+              <img src={urlFoto(denuncia.foto)} alt="Foto da denúncia" className="size-20 rounded-xl object-cover" />
               <div className="flex flex-col items-start gap-1">
                 <strong>{nomeCategoria(denuncia.categoria)}</strong>
                 <span>{denuncia.municipio}</span>
@@ -96,7 +96,7 @@ export default function Acompanhar() {
             </Card.Content>
           </Card>
 
-          <Card>
+          <Card className="p-4">
             <Card.Content>
               <ol className="flex flex-col gap-4">
                 {montarEtapas(denuncia).map((etapa) => (
@@ -104,7 +104,7 @@ export default function Acompanhar() {
                     <span
                       className={`flex size-8 shrink-0 items-center justify-center rounded-full ${
                         etapa.data ? 'bg-accent text-accent-foreground' : 'bg-default'
-                      } ${etapa.atual ? 'ring-4 ring-accent/30' : ''}`}
+                      } ${etapa.atual ? 'ring-4 ring-(--lima)' : ''}`}
                     >
                       {etapa.data ? '✓' : ''}
                     </span>

@@ -26,16 +26,16 @@ export default function Enviada() {
 
   return (
     <PaginaMorador>
-      <Card>
+      <Card className="p-6">
         <Card.Content className="items-center gap-4 text-center">
           <div className="flex size-20 items-center justify-center rounded-full bg-success text-4xl text-success-foreground">✓</div>
-          <h1 className="text-2xl font-bold">Denúncia enviada!</h1>
+          <h1 className="titulo text-[32px]">Denúncia enviada!</h1>
           <p className="text-muted">Seu número de protocolo</p>
-          <p className="font-mono text-4xl font-bold">{protocolo}</p>
+          <p className="w-full rounded-xl bg-default py-4 font-mono text-4xl font-bold">{protocolo}</p>
           <Button variant="secondary" onPress={copiar}>{copiado ? 'Copiado!' : 'Copiar'}</Button>
           <Aviso tipo="warning">Guarde este número. Só com ele você acompanha a denúncia.</Aviso>
-          <Button size="lg" fullWidth onPress={() => navegar(`/acompanhar/${protocolo}`)}>Acompanhar denúncia</Button>
-          <Button variant="tertiary" fullWidth onPress={() => navegar('/')}>Fazer outra denúncia</Button>
+          <Button fullWidth className="h-13 text-base" onPress={() => navegar(`/acompanhar/${protocolo}`)}>Acompanhar denúncia</Button>
+          <Button variant="secondary" fullWidth className="h-13 text-base" onPress={() => navegar('/')}>Fazer outra denúncia</Button>
         </Card.Content>
       </Card>
     </PaginaMorador>

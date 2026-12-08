@@ -3,8 +3,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button, Card, Input, Label, TextField } from '@heroui/react'
 import { entrar } from '../api.js'
-import { Aviso } from '../comum.jsx'
-import { NOME_SITE } from '../valores.js'
+import { Aviso, Marca } from '../comum.jsx'
 
 export default function Entrar() {
   const navegar = useNavigate()
@@ -28,22 +27,25 @@ export default function Entrar() {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <Card className="w-full max-w-sm">
+      <Card className="w-full max-w-sm gap-4 p-6">
         <Card.Header>
-          <Card.Title>{NOME_SITE} · Triagem</Card.Title>
+          <Card.Title>
+            <Marca />
+          </Card.Title>
+          <Card.Description>Triagem</Card.Description>
         </Card.Header>
         <Card.Content>
           <form onSubmit={aoEnviar} className="flex flex-col gap-4">
             <TextField type="email" isRequired fullWidth value={email} onChange={setEmail}>
               <Label>E-mail</Label>
-              <Input variant="secondary" />
+              <Input className="h-12" />
             </TextField>
             <TextField type="password" isRequired fullWidth value={senha} onChange={setSenha}>
               <Label>Senha</Label>
-              <Input variant="secondary" />
+              <Input className="h-12" />
             </TextField>
             {erro && <Aviso>{erro}</Aviso>}
-            <Button type="submit" fullWidth isDisabled={enviando}>Entrar</Button>
+            <Button type="submit" fullWidth className="h-13 text-base" isDisabled={enviando}>Entrar</Button>
           </form>
         </Card.Content>
       </Card>

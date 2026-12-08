@@ -40,26 +40,26 @@ export default function Conferir() {
 
   return (
     <PaginaTriagem>
-      <Link to="/triagem" className="text-accent underline">← Voltar para a fila</Link>
+      <Link to="/triagem" className="self-start text-sm font-bold text-(--verde)">← Voltar para a fila</Link>
       {erro && <Aviso>{erro}</Aviso>}
       {!denuncia && !erro && <Carregando />}
 
       {denuncia && (
         <>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-bold">Denúncia {denuncia.protocolo}</h1>
+            <h1 className="titulo text-2xl">Denúncia {denuncia.protocolo}</h1>
             <ChipStatus status={status} />
             <span className="text-muted">Prioridade:</span>
             <ChipPrioridade valor={denuncia.prioridade} />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card>
+            <Card className="p-4">
               <Card.Content>
-                <img src={urlFoto(denuncia.foto)} alt="Foto enviada" className="w-full rounded-xl" />
+                <img src={urlFoto(denuncia.foto)} alt="Foto enviada" className="max-h-[32rem] w-full rounded-xl object-cover" />
               </Card.Content>
             </Card>
-            <Card>
+            <Card className="p-6">
               <Card.Content className="gap-2">
                 <Mapa posicao={{ lat: Number(denuncia.latitude), lng: Number(denuncia.longitude) }} />
                 <p><strong>Categoria:</strong> {nomeCategoria(denuncia.categoria)}</p>
@@ -73,7 +73,7 @@ export default function Conferir() {
           </div>
 
           {aberta && (
-            <Card>
+            <Card className="gap-3 p-6">
               <Card.Header>
                 <Card.Title>Ações</Card.Title>
               </Card.Header>
@@ -111,7 +111,7 @@ export default function Conferir() {
 
                 <div className="flex flex-col items-start gap-2">
                   <label htmlFor="motivo">Motivo do descarte (o morador vai ler)</label>
-                  <TextArea id="motivo" variant="secondary" className="w-full max-w-md" value={motivo} onChange={(e) => setMotivo(e.target.value)} />
+                  <TextArea id="motivo" className="w-full max-w-md" value={motivo} onChange={(e) => setMotivo(e.target.value)} />
                   <Button variant="danger" isDisabled={!motivo.trim() || enviando} onPress={() => executar(() => descartar(id, motivo.trim()))}>
                     Descartar
                   </Button>
