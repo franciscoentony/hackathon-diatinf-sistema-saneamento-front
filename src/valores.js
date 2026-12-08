@@ -1,5 +1,5 @@
 // Valores fixos (docs/11, docs/03 e docs/12)
-export const NOME_SITE = 'De Olho no Rio' // TODO: nome provisório, a equipe decide
+export const NOME_SITE = 'Olhos d’Água'
 
 export const CATEGORIAS = [
   { id: 'ESGOTO', nome: 'Esgoto', emoji: '🚽' },
