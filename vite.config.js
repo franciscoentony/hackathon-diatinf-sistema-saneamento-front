@@ -8,8 +8,10 @@ const proxy = {
   '/media': 'http://localhost:8001',
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  // No build, o site fica dentro da pasta do repositório no GitHub Pages
+  base: command === 'build' ? '/hackathon-diatinf-sistema-saneamento-front/' : '/',
   plugins: [react(), tailwindcss()],
   server: { port: 5173, host: true, allowedHosts: true, proxy },
   preview: { host: true, allowedHosts: true, proxy },
-})
+}))

@@ -1,5 +1,12 @@
 // Todas as chamadas para a API ficam neste arquivo.
-const BASE = '/api/v1/'
+// VITE_API_URL vazio = usa o proxy local do Vite. No GitHub Pages, é o endereço da API no Render.
+const SERVIDOR = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+const BASE = `${SERVIDOR}/api/v1/`
+
+// A API manda a foto como caminho relativo
+export function urlFoto(caminho) {
+  return SERVIDOR + caminho
+}
 
 export function pegarToken() {
   return localStorage.getItem('token')
@@ -25,7 +32,7 @@ async function pedir(caminho, opcoes = {}, comToken = false) {
   // Token vencido ou inválido: volta para a tela de entrar
   if (resposta.status === 401 && comToken) {
     sair()
-    window.location.assign('/triagem/entrar')
+    window.location.hash = '#/triagem/entrar'
   }
 
   if (!resposta.ok) {
